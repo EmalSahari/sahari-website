@@ -11,6 +11,7 @@ import Blog from '../pages/Blog'
 import BlogPost from '../pages/BlogPost'
 import NotFound from '../pages/NotFound'
 import YouTube from '../pages/YouTube'
+import AI from '../pages/AI'
 
 export default function AnimatedRoutes() {
   const location = useLocation()
@@ -19,6 +20,7 @@ export default function AnimatedRoutes() {
     [
       { path: '/', element: <Home /> },
       { path: '/youtube', element: <YouTube /> },
+      { path: '/ai', element: <AI /> },
       { path: '/work-with-us', element: <WorkWithUs /> },
       { path: '/contact', element: <Contact /> },
       { path: '/work', element: <Work /> },

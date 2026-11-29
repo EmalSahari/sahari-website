@@ -25,6 +25,11 @@ const baseHtml = readFileSync(join(dist, 'index.html'), 'utf8')
 // Per-route copy. Same default OG image for all unless overridden.
 const ROUTES = [
   {
+    path: '/ai',
+    title: 'AI for business · Sahari',
+    description: 'Sahari helps businesses put AI to work: agents, automations and assistants built on your own data and connected to the tools you already use. Book a free call.',
+  },
+  {
     path: '/youtube',
     title: 'YouTube · Sahari',
     description: 'Three YouTube channels with 100K+ subscribers and 18M+ views: institutions and everyday systems, architecture and history, and space. Sponsorship inquiries welcome.',
@@ -37,7 +42,7 @@ const ROUTES = [
   {
     path: '/contact',
     title: 'Contact · Sahari',
-    description: 'Sponsorships, collaborations or a project: send Sahari a message and get a reply within a day.',
+    description: 'Sponsorships, AI projects or collaborations: send Sahari a message and get a reply within a day.',
   },
   {
     path: '/work-with-us',

@@ -58,6 +58,7 @@ export default function Footer() {
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500">
           <Link to="/" className="hover:text-white transition-colors">{t('nav.home')}</Link>
           <Link to="/youtube" className="hover:text-white transition-colors">{t('nav.youtube')}</Link>
+          <Link to="/ai" className="hover:text-white transition-colors">{t('nav.ai')}</Link>
           <Link to="/work" className="hover:text-white transition-colors">{t('nav.work')}</Link>
           <Link to="/contact" className="hover:text-white transition-colors">{t('nav.contact')}</Link>
           <Link to="/work-with-us" className="hover:text-white transition-colors">{t('nav.workWithUs')}</Link>

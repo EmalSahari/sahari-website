@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Handshake, Youtube } from 'lucide-react'
+import { ArrowRight, Bot, Check, Handshake, Youtube } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
@@ -34,6 +34,9 @@ const makeHeroFadeUp = (isMobile) =>
           transition: { duration: 1.0, delay: 0.15 + i * 0.18, ease: [0.16, 1, 0.3, 1] },
         }),
       }
+
+// What the AI card lists, as keys into ai.build.<key>.title (the same items as the AI page)
+const AI_POINTS = ['agents', 'assistant', 'tools', 'documents']
 
 export default function Home() {
   const t = useT()
@@ -141,6 +144,52 @@ export default function Home() {
             <OrbitVisual />
           </motion.div>
         </div>
+      </section>
+
+      {/* AI for business */}
+      <section className="max-w-6xl mx-auto px-6 pt-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f0f] px-8 py-14 md:px-14 md:py-16"
+        >
+          <div className="grid md:grid-cols-12 gap-10">
+            <div className="md:col-span-7">
+              <Bot size={32} className="text-amber-400 mb-6" />
+              <h2 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] max-w-2xl">
+                {t('home.ai.heading')}
+              </h2>
+              <p className="mt-5 text-zinc-400 text-lg leading-relaxed max-w-xl">{t('ai.subtitle')}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link
+                  to="/contact?type=ai"
+                  className="group inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl transition-all duration-200 shadow-lg shadow-black/40"
+                >
+                  {t('ai.cta')}
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  to="/ai"
+                  className="text-sm text-zinc-400 hover:text-white underline decoration-zinc-700 hover:decoration-white underline-offset-4 transition-colors"
+                >
+                  {t('home.ai.more')}
+                </Link>
+              </div>
+            </div>
+            <ul className="md:col-span-5 space-y-4 md:pt-14">
+              {AI_POINTS.map((key) => (
+                <li key={key} className="flex items-start gap-3 text-zinc-300 leading-snug">
+                  <span className="mt-0.5 w-5 h-5 rounded-full bg-amber-400/15 text-amber-400 flex items-center justify-center flex-shrink-0">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  {t(`ai.build.${key}.title`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
       </section>
 
       {/* Sponsorship CTA */}

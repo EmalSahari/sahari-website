@@ -6,7 +6,7 @@ import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import SpotlightCard from '../components/SpotlightCard'
 
-const INQUIRY_TYPES = ['sponsorship', 'project', 'other']
+const INQUIRY_TYPES = ['sponsorship', 'ai', 'other']
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
