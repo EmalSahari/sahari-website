@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Youtube, Github, Instagram, Linkedin } from 'lucide-react'
+import { Youtube, Github, Instagram } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 
 export default function Footer() {
@@ -35,15 +35,6 @@ export default function Footer() {
           >
             <Youtube size={18} />
           </Link>
-          <a
-            href="https://www.linkedin.com/in/emal-sahari-0912431ba/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-500 hover:text-sky-400 transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={18} />
-          </a>
           <a
             href="https://github.com/EmalSahari"
             target="_blank"
