@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import LanguageToggle from './LanguageToggle'
+import Logo from './Logo'
 
 export default function Navbar() {
   const t = useT()
@@ -39,11 +40,8 @@ export default function Navbar() {
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black font-semibold text-sm">
-              S
-            </div>
-            <span className="text-white font-semibold tracking-tight text-[17px]">Sahari</span>
+          <Link to="/" aria-label="Sahari">
+            <Logo />
           </Link>
 
           {/* Desktop nav */}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n/LanguageContext'
+import Logo from './Logo'
 
 export default function Footer() {
   const t = useT()
@@ -27,11 +28,8 @@ export default function Footer() {
     <footer className="relative mt-24 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-6 py-14 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-6">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black font-semibold text-sm">
-              S
-            </div>
-            <span className="text-white font-semibold tracking-tight text-[17px]">Sahari</span>
+          <Link to="/" aria-label="Sahari" className="inline-flex">
+            <Logo />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-500">{t('footer.tagline')}</p>
           <a

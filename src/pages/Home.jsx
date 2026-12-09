@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bot, Check, Globe, Handshake, LayoutDashboard, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, Check, Globe, LayoutDashboard, Workflow } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
@@ -80,7 +80,6 @@ export default function Home() {
   const stats = [
     { value: yt.subs, label: t('stats.subs') },
     { value: yt.views, label: t('stats.views') },
-    { value: yt.channels, label: t('stats.channels') },
   ]
   const sponsorOffers = [t('yt.sponsor.offer.1'), t('yt.sponsor.offer.2'), t('yt.sponsor.offer.3')]
 
@@ -135,12 +134,11 @@ export default function Home() {
               className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-3"
             >
               <Link to="/youtube" className="group btn btn-primary">
-                {t('hero.cta.channels')}
+                {t('hero.cta.youtube')}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
-              <Link to="/contact?type=sponsorship" className="btn btn-secondary">
-                <Handshake size={16} className="text-amber-400" />
-                {t('hero.cta.sponsor')}
+              <Link to="/business" className="btn btn-secondary">
+                {t('hero.cta.business')}
               </Link>
             </motion.div>
 
@@ -149,7 +147,7 @@ export default function Home() {
               initial="hidden"
               animate="show"
               custom={4}
-              className="mt-12 mx-auto lg:mx-0 grid max-w-md grid-cols-3 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-white/[0.02]"
+              className="mt-12 mx-auto lg:mx-0 grid max-w-xs grid-cols-2 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-white/[0.02]"
             >
               {stats.map((s) => (
                 <div key={s.label} className="px-4 py-4 sm:px-5 text-left">
@@ -189,7 +187,7 @@ export default function Home() {
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link to="/youtube" className="btn btn-secondary">
-                {t('hero.cta.channels')}
+                {t('hero.cta.youtube')}
               </Link>
             </>
           }

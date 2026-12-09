@@ -13,7 +13,6 @@ function loadStats() {
         return {
           subs: formatCount(data.subs),
           views: formatCount(data.views),
-          channels: String(data.channels),
         }
       })
       .catch(() => null)

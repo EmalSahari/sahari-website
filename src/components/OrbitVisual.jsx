@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { NICHES } from '../data/youtube'
+import { TOPICS } from '../data/youtube'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 
-// One ring per niche, inner to outer. Rings sit 12% of the box apart and
+// One ring per topic icon, inner to outer. Rings sit 12% of the box apart and
 // icons are 9% of the box (.orbit-icon), so icons on neighbouring rings pass
 // each other without touching at any size. `start` spreads them
 // around the circle and is a static rotation, so they stay apart even when
@@ -85,7 +85,7 @@ function Globe() {
   )
 }
 
-/** Hero visual: a turning globe with the three niches circling it. Decorative only. */
+/** Hero visual: a turning globe with three topic icons circling it. Decorative only. */
 export default function OrbitVisual() {
   return (
     <div aria-hidden="true" className="orbit-box relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[24rem] lg:max-w-[30rem]">
@@ -100,7 +100,7 @@ export default function OrbitVisual() {
       ))}
 
       {RINGS.map((ring, i) => {
-        const { Icon, accent } = NICHES[i]
+        const { Icon, accent } = TOPICS[i]
         return (
           <div key={i} className={`absolute rounded-full border ${ring.style}`} style={{ inset: ring.inset }}>
             <div className="absolute inset-0" style={{ transform: `rotate(${ring.start}deg)` }}>

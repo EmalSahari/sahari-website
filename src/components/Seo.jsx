@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 
 const SITE_URL = 'https://sahari.io'
 const DEFAULT_DESC =
-  'Sahari runs three YouTube channels with 100K+ subscribers and 18M+ views, and helps small businesses with automation, AI and websites.'
+  'Sahari makes YouTube videos about how the world works, watched by 100K+ subscribers, and gives small businesses practical tech help.'
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
 
 function setMeta(selector, attr, value) {

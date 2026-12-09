@@ -5,8 +5,8 @@ import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
 import Reveal from '../components/Reveal'
-import NicheCard from '../components/NicheCard'
-import { NICHES, fillStats } from '../data/youtube'
+import SectionHeading from '../components/SectionHeading'
+import { TOPICS, fillStats } from '../data/youtube'
 import useYtStats from '../hooks/useYtStats'
 
 const fadeUp = {
@@ -27,7 +27,6 @@ export default function YouTube() {
   const stats = [
     { value: yt.subs, label: t('stats.subs') },
     { value: yt.views, label: t('stats.views') },
-    { value: yt.channels, label: t('stats.channels') },
   ]
 
   const offers = [t('yt.sponsor.offer.1'), t('yt.sponsor.offer.2'), t('yt.sponsor.offer.3')]
@@ -51,24 +50,32 @@ export default function YouTube() {
           initial="hidden"
           animate="show"
           custom={1}
-          className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10 border-t border-white/10 pt-8 mb-20"
+          className="grid grid-cols-2 max-w-2xl gap-x-6 gap-y-10 border-t border-white/10 pt-8 mb-24"
         >
           {stats.map((s) => (
             <div key={s.label}>
               <p className="font-display text-4xl md:text-6xl font-semibold text-white tracking-tight leading-none">{s.value}</p>
-              <p className="text-zinc-500 text-xs md:text-sm mt-3">{s.label}</p>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{s.label}</p>
             </div>
           ))}
         </motion.div>
 
-        {/* Channels */}
-        <div className="grid md:grid-cols-3 gap-5 mb-24">
-          {NICHES.map((n, i) => (
-            <Reveal key={n.key} i={i} className="h-full">
-              <NicheCard niche={n} index={i} />
-            </Reveal>
-          ))}
-        </div>
+        {/* The channel, by topic area */}
+        <section className="mb-24">
+          <SectionHeading eyebrow={t('yt.channel.eyebrow')} title={t('yt.channel.heading')} subtitle={t('yt.channel.desc')} />
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {TOPICS.map(({ key, Icon }, i) => (
+              <Reveal key={key} i={i}>
+                <div className="panel flex items-center gap-3 px-4 py-4 sm:px-5">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-amber-400">
+                    <Icon size={17} />
+                  </span>
+                  <span className="text-sm text-zinc-200 leading-snug">{t(`yt.topic.${key}`)}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         {/* Sponsorships */}
         <section id="sponsorships" className="scroll-mt-28">

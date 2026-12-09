@@ -45,7 +45,6 @@ export default async function handler(req, res) {
     return res.status(200).json({
       subs: sum('subscriberCount'),
       views: sum('viewCount'),
-      channels: all.length,
     })
   } catch {
     res.setHeader('Cache-Control', 'no-store')
