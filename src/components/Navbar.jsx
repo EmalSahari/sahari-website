@@ -14,7 +14,7 @@ export default function Navbar() {
   const links = [
     { label: t('nav.home'), href: '/' },
     { label: t('nav.youtube'), href: '/youtube' },
-    { label: t('nav.ai'), href: '/ai' },
+    { label: t('nav.business'), href: '/business' },
     { label: t('nav.work'), href: '/work' },
     { label: t('nav.workWithUs'), href: '/work-with-us' },
     { label: t('nav.contact'), href: '/contact' },

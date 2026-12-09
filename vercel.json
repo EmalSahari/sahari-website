@@ -3,6 +3,7 @@
     { "source": "/cuppingcare", "destination": "https://cuppingcare.dk/", "permanent": true },
     { "source": "/cuppingcare/(.*)", "destination": "https://cuppingcare.dk/$1", "permanent": true },
     { "source": "/about", "destination": "/youtube", "permanent": true },
+    { "source": "/ai", "destination": "/business", "permanent": true },
     { "source": "/pricing", "destination": "/contact", "permanent": true },
     { "source": "/tools/brand-kit", "destination": "/", "permanent": true },
     { "source": "/tools/site-check", "destination": "/", "permanent": true }

@@ -6,9 +6,9 @@ import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import SpotlightCard from '../components/SpotlightCard'
 
-// Buttons around the site link here with ?type=sponsorship or ?type=ai. The visitor
+// Buttons around the site link here with ?type=sponsorship or ?type=business. The visitor
 // never picks it; it is only sent along so the inbox shows where the message came from.
-const INQUIRY_TYPES = ['sponsorship', 'ai']
+const INQUIRY_TYPES = ['sponsorship', 'business']
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },

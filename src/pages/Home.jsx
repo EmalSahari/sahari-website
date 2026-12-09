@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bot, Check, FileText, Handshake, MessagesSquare, Plug } from 'lucide-react'
+import { ArrowRight, Bot, Check, Globe, Handshake, LayoutDashboard, Workflow } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
@@ -41,12 +41,12 @@ const reveal = {
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
 }
 
-// What the AI panel lists, as keys into ai.build.<key>.title (the same items as the AI page)
-const AI_POINTS = [
-  { key: 'agents', Icon: Bot },
-  { key: 'assistant', Icon: MessagesSquare },
-  { key: 'tools', Icon: Plug },
-  { key: 'documents', Icon: FileText },
+// What the business panel lists, as keys into business.build.<key>.title (the same items as the business page)
+const BUSINESS_POINTS = [
+  { key: 'automations', Icon: Workflow },
+  { key: 'assistants', Icon: Bot },
+  { key: 'tools', Icon: LayoutDashboard },
+  { key: 'websites', Icon: Globe },
 ]
 
 /** Two-column panel used for both offers on the home page. */
@@ -208,26 +208,26 @@ export default function Home() {
           }
         />
 
-        {/* AI for business */}
+        {/* Help for businesses */}
         <OfferPanel
-          eyebrow={t('ai.eyebrow')}
-          title={t('home.ai.heading')}
-          subtitle={t('ai.subtitle')}
+          eyebrow={t('business.eyebrow')}
+          title={t('home.business.heading')}
+          subtitle={t('business.subtitle')}
           glow="bg-sky-500/10"
           actions={
             <>
-              <Link to="/contact?type=ai" className="group btn btn-primary">
-                {t('ai.cta')}
+              <Link to="/contact?type=business" className="group btn btn-primary">
+                {t('business.cta')}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
-              <Link to="/ai" className="btn btn-secondary">
-                {t('home.ai.more')}
+              <Link to="/business" className="btn btn-secondary">
+                {t('home.business.more')}
               </Link>
             </>
           }
           aside={
             <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3">
-              {AI_POINTS.map(({ key, Icon }) => (
+              {BUSINESS_POINTS.map(({ key, Icon }) => (
                 <li
                   key={key}
                   className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-sm text-zinc-200"
@@ -235,7 +235,7 @@ export default function Home() {
                   <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-300">
                     <Icon size={15} />
                   </span>
-                  {t(`ai.build.${key}.title`)}
+                  {t(`business.build.${key}.title`)}
                 </li>
               ))}
             </ul>

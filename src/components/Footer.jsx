@@ -9,7 +9,7 @@ export default function Footer() {
       links: [
         { to: '/', label: t('nav.home') },
         { to: '/youtube', label: t('nav.youtube') },
-        { to: '/ai', label: t('nav.ai') },
+        { to: '/business', label: t('nav.business') },
         { to: '/work', label: t('nav.work') },
       ],
     },
