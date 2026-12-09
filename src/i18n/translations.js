@@ -78,7 +78,6 @@ export const translations = {
     'yt.niche.history.desc': "Buildings, monarchies and the traditions behind them, from everyday streets to the royal courts of the past.",
     'yt.niche.history.title': "Architecture & history",
     'yt.sponsor.past': "Previously worked with",
-    'contact.socials.instagramValue': "Send a DM",
     'contact.type.other': "Something else",
     'contact.type.sponsorship': "Sponsorship",
     'contact.form.type': "What is it about?",
@@ -175,7 +174,6 @@ export const translations = {
     'contact.form.success.again': 'Send another message',
     'contact.socials.heading': "Or find us here:",
     'contact.socials.email': 'Email',
-    'contact.socials.instagram': 'Instagram',
     'contact.quick.heading': '⚡ Quick response',
     'contact.quick.subtitle': "We typically reply within 24 hours.",
 
@@ -300,7 +298,6 @@ export const translations = {
     'yt.niche.history.desc': "Bygninger, monarkier og traditionerne bag dem, fra hverdagens gader til fortidens kongelige hoffer.",
     'yt.niche.history.title': "Arkitektur & historie",
     'yt.sponsor.past': "Tidligere samarbejdet med",
-    'contact.socials.instagramValue': "Send en DM",
     'contact.type.other': "Noget andet",
     'contact.type.sponsorship': "Sponsorat",
     'contact.form.type': "Hvad drejer det sig om?",
@@ -397,7 +394,6 @@ export const translations = {
     'contact.form.success.again': 'Send en ny besked',
     'contact.socials.heading': "Eller find os her:",
     'contact.socials.email': 'Email',
-    'contact.socials.instagram': 'Instagram',
     'contact.quick.heading': '⚡ Hurtigt svar',
     'contact.quick.subtitle': "Vi svarer typisk inden for 24 timer.",
 

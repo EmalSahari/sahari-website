@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Mail, Instagram, Send, CheckCircle2 } from 'lucide-react'
+import { Mail, Send, CheckCircle2 } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import SpotlightCard from '../components/SpotlightCard'
@@ -64,7 +64,6 @@ export default function Contact() {
 
   const socials = [
     { icon: <Mail size={18} />, label: t('contact.socials.email'), value: 'contact@sahari.io', href: 'mailto:contact@sahari.io' },
-    { icon: <Instagram size={18} />, label: t('contact.socials.instagram'), value: t('contact.socials.instagramValue'), href: 'https://instagram.com/emal.sahari' },
   ]
 
   return (

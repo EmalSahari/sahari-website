@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Youtube, Github, Instagram } from 'lucide-react'
+import { Youtube } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 
 export default function Footer() {
@@ -19,15 +19,6 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-4">
-          <a
-            href="https://instagram.com/emal.sahari"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-500 hover:text-pink-400 transition-colors"
-            aria-label="Instagram"
-          >
-            <Instagram size={18} />
-          </a>
           <Link
             to="/youtube"
             className="text-zinc-500 hover:text-red-400 transition-colors"
@@ -35,15 +26,6 @@ export default function Footer() {
           >
             <Youtube size={18} />
           </Link>
-          <a
-            href="https://github.com/EmalSahari"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-500 hover:text-white transition-colors"
-            aria-label="GitHub"
-          >
-            <Github size={18} />
-          </a>
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500">
