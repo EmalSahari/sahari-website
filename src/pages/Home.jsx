@@ -146,8 +146,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AI for business */}
+      {/* Sponsorship CTA */}
       <section className="max-w-6xl mx-auto px-6 pt-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-950/30 via-[#0f0f0f] to-[#0f0f0f] px-8 py-14 md:px-14 md:py-16"
+        >
+          <Handshake size={32} className="text-amber-400 mb-6" />
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] max-w-2xl">
+            {t('home.sponsor.heading')}
+          </h2>
+          <p className="mt-5 text-zinc-400 text-lg leading-relaxed max-w-xl">
+            {fill(t('home.sponsor.subtitle'))}
+          </p>
+          <PastSponsors className="mt-6" />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              to="/contact?type=sponsorship"
+              className="group inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl transition-all duration-200 shadow-lg shadow-black/40"
+            >
+              {t('home.sponsor.cta')}
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <a
+              href="mailto:contact@sahari.io"
+              className="text-sm text-zinc-400 hover:text-white underline decoration-zinc-700 hover:decoration-white underline-offset-4 transition-colors"
+            >
+              contact@sahari.io
+            </a>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* AI for business */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -188,41 +223,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Sponsorship CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-950/30 via-[#0f0f0f] to-[#0f0f0f] px-8 py-14 md:px-14 md:py-16"
-        >
-          <Handshake size={32} className="text-amber-400 mb-6" />
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] max-w-2xl">
-            {t('home.sponsor.heading')}
-          </h2>
-          <p className="mt-5 text-zinc-400 text-lg leading-relaxed max-w-xl">
-            {fill(t('home.sponsor.subtitle'))}
-          </p>
-          <PastSponsors className="mt-6" />
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              to="/contact?type=sponsorship"
-              className="group inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl transition-all duration-200 shadow-lg shadow-black/40"
-            >
-              {t('home.sponsor.cta')}
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <a
-              href="mailto:contact@sahari.io"
-              className="text-sm text-zinc-400 hover:text-white underline decoration-zinc-700 hover:decoration-white underline-offset-4 transition-colors"
-            >
-              contact@sahari.io
-            </a>
           </div>
         </motion.div>
       </section>
