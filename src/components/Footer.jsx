@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Youtube } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 
 export default function Footer() {
@@ -16,16 +15,6 @@ export default function Footer() {
             <span className="hidden sm:inline text-zinc-600 mx-2">·</span>
             <span className="block sm:inline whitespace-nowrap text-zinc-500 text-xs sm:text-sm">CVR 45468054</span>
           </span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <Link
-            to="/youtube"
-            className="text-zinc-500 hover:text-red-400 transition-colors"
-            aria-label="YouTube"
-          >
-            <Youtube size={18} />
-          </Link>
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500">
