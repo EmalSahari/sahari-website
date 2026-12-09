@@ -31,7 +31,7 @@ const ROLES = [
 function Section({ title, items, accent }) {
   return (
     <div>
-      <h4 className={`text-xs font-medium uppercase tracking-widest mb-3 ${accent}`}>{title}</h4>
+      <h4 className={`font-mono text-[11px] uppercase tracking-[0.14em] mb-3 ${accent}`}>{title}</h4>
       <ul className="space-y-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2 text-zinc-400 text-sm leading-relaxed">
@@ -59,18 +59,17 @@ export default function WorkWithUs() {
           variants={fadeUp} initial="hidden" animate="show" custom={0}
           className="mb-14 max-w-3xl"
         >
-          <p className="text-amber-400 text-sm font-medium tracking-widest uppercase mb-3">{t('workWithUs.eyebrow')}</p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02] mb-5">
-            {t('workWithUs.heading.start')} <span className="gradient-text">{t('workWithUs.heading.highlight')}</span>
+          <p className="eyebrow mb-3">{t('workWithUs.eyebrow')}</p>
+          <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient mb-5">
+            {t('workWithUs.heading.start')} <span className="text-accent">{t('workWithUs.heading.highlight')}</span>
           </h1>
-          <div className="h-[2px] w-12 bg-amber-400 mb-6" />
           <p className="text-zinc-400 text-lg leading-relaxed max-w-xl">{t('workWithUs.subtitle')}</p>
         </motion.div>
 
         {/* ── For brands: sponsorships ──────────────────────────── */}
         <motion.h2
           variants={fadeUp} initial="hidden" animate="show" custom={1}
-          className="text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500 mb-4"
+          className="eyebrow mb-5"
         >
           {t('workWithUs.brands.label')}
         </motion.h2>
@@ -82,20 +81,20 @@ export default function WorkWithUs() {
             <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-6">
               <Handshake size={22} />
             </div>
-            <h3 className="font-display text-white font-bold text-3xl mb-3 tracking-tight">{t('workWithUs.brands.title')}</h3>
+            <h3 className="font-display text-white font-semibold text-3xl mb-3 tracking-tight">{t('workWithUs.brands.title')}</h3>
             <p className="text-zinc-400 leading-relaxed max-w-2xl">{fillStats(t('workWithUs.brands.about'), yt)}</p>
             <PastSponsors className="mt-6" />
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/contact?type=sponsorship"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl text-sm transition-all duration-200"
+                className="group btn btn-primary btn-sm"
               >
                 {t('home.sponsor.cta')}
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/youtube"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl text-sm transition-all duration-200"
+                className="btn btn-secondary btn-sm"
               >
                 {t('workWithUs.brands.audience')}
               </Link>
@@ -106,7 +105,7 @@ export default function WorkWithUs() {
         {/* ── Open roles ────────────────────────────────────────── */}
         <motion.h2
           variants={fadeUp} initial="hidden" animate="show" custom={2}
-          className="text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500 mb-4"
+          className="eyebrow mb-5"
         >
           {t('workWithUs.roles.label')}
         </motion.h2>
@@ -121,9 +120,9 @@ export default function WorkWithUs() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">{t('workWithUs.role.tag')}</span>
+                    <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-[0.14em]">{t('workWithUs.role.tag')}</span>
                     {i === 0 && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-zinc-200 text-[11px] font-semibold uppercase tracking-wide">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-amber-400/30 bg-amber-400/10 font-mono text-amber-300 text-[10px] uppercase tracking-[0.14em]">
                         {t('workWithUs.hiring')}
                       </span>
                     )}
@@ -131,7 +130,7 @@ export default function WorkWithUs() {
                 </div>
               </div>
 
-              <h2 className="font-display text-white font-bold text-3xl mb-3 tracking-tight">{t(`${copy}.title`)}</h2>
+              <h2 className="font-display text-white font-semibold text-3xl mb-3 tracking-tight">{t(`${copy}.title`)}</h2>
               <p className="text-zinc-400 leading-relaxed mb-8 max-w-2xl">{t(`${copy}.about`)}</p>
 
               {/* Two-column details */}
@@ -164,7 +163,7 @@ export default function WorkWithUs() {
                 </div>
                 <a
                   href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl text-sm transition-all duration-200 shadow-lg shadow-black/40 flex-shrink-0"
+                  className="btn btn-primary flex-shrink-0"
                 >
                   <Mail size={14} />
                   {t('workWithUs.role.apply.cta')}
@@ -177,21 +176,21 @@ export default function WorkWithUs() {
 
         {/* ── Secondary: Open application ───────────────────────── */}
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}>
-          <SpotlightCard className="border border-white/8 bg-[#0c0c0c] p-6" glowColor="134,239,172">
+          <SpotlightCard className="bg-white/[0.015] p-6" glowColor="134,239,172">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/12 text-emerald-400 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-emerald-500/[0.12] text-emerald-400 flex items-center justify-center flex-shrink-0">
                 <Sparkles size={18} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium text-emerald-400 uppercase tracking-wider">{t('workWithUs.open.tag')}</span>
+                  <span className="font-mono text-[11px] text-emerald-400 uppercase tracking-[0.14em]">{t('workWithUs.open.tag')}</span>
                 </div>
                 <h3 className="text-white font-semibold text-lg mb-1">{t('workWithUs.open.title')}</h3>
                 <p className="text-zinc-500 text-sm leading-relaxed">{t('workWithUs.open.about')}</p>
               </div>
               <a
                 href={openMailto}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl text-sm transition-all duration-200 flex-shrink-0"
+                className="btn btn-secondary btn-sm"
               >
                 <Mail size={14} />
                 {t('workWithUs.open.apply.cta')}

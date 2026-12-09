@@ -31,9 +31,6 @@ export const NICHES = [
     Icon: Shield,
     accent: {
       text: 'text-red-400',
-      iconBg: 'bg-red-500/15 text-red-400',
-      border: 'border-red-500/20',
-      glow: 'from-red-950/40',
       glowRgb: '248,113,113',
     },
   },
@@ -42,9 +39,6 @@ export const NICHES = [
     Icon: Landmark,
     accent: {
       text: 'text-amber-400',
-      iconBg: 'bg-amber-500/15 text-amber-400',
-      border: 'border-amber-500/20',
-      glow: 'from-amber-950/40',
       glowRgb: '251,191,36',
     },
   },
@@ -53,9 +47,6 @@ export const NICHES = [
     Icon: Orbit,
     accent: {
       text: 'text-indigo-400',
-      iconBg: 'bg-indigo-500/15 text-indigo-400',
-      border: 'border-indigo-500/20',
-      glow: 'from-indigo-950/40',
       glowRgb: '129,140,248',
     },
   },

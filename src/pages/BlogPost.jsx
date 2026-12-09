@@ -79,13 +79,13 @@ export default function BlogPost() {
 
         {status === 'missing' && (
           <div>
-            <h1 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.02] mb-5">
+            <h1 className="font-display text-3xl md:text-5xl font-semibold text-white tracking-tight leading-[1.02] mb-5">
               {t('blog.notFound.heading')}
             </h1>
             <p className="text-zinc-400 mb-6">{t('blog.notFound.body')}</p>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl text-sm transition-all"
+              className="btn btn-primary btn-sm"
             >
               {t('blog.backToList')}
             </Link>
@@ -107,10 +107,9 @@ export default function BlogPost() {
                   )}
                 </p>
               )}
-              <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02] mb-5">
+              <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient mb-5">
                 {article.title}
               </h1>
-              <div className="h-[2px] w-12 bg-amber-400" />
             </header>
 
             <div

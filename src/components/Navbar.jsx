@@ -33,32 +33,28 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#080808]/80 backdrop-blur-xl border-b border-white/5'
-            : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+          scrolled ? 'bg-background/75 backdrop-blur-xl border-white/[0.06]' : 'bg-transparent border-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-bold text-sm">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black font-semibold text-sm">
               S
             </div>
-            <span className="text-white font-semibold tracking-tight text-lg">
-              Sahari
-            </span>
+            <span className="text-white font-semibold tracking-tight text-[17px]">Sahari</span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {links.map((link) => {
               const isActive = location.pathname === link.href
               return (
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`relative px-4 py-2 text-sm rounded-lg transition-colors duration-200 ${
+                  className={`relative px-3.5 py-1.5 text-sm rounded-md transition-colors duration-200 ${
                     isActive
                       ? 'text-white'
                       : 'text-zinc-400 hover:text-white'
@@ -67,7 +63,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-white/10 rounded-lg"
+                      className="absolute inset-0 bg-white/[0.07] rounded-md"
                       transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                     />
                   )}
@@ -80,10 +76,7 @@ export default function Navbar() {
           {/* CTA + Language toggle */}
           <div className="hidden lg:flex items-center gap-3">
             <LanguageToggle />
-            <Link
-              to="/contact?type=sponsorship"
-              className="px-4 py-2 text-sm font-medium bg-white hover:bg-zinc-200 text-black rounded-lg transition-all duration-200 shadow-lg shadow-black/30"
-            >
+            <Link to="/contact?type=sponsorship" className="btn btn-primary btn-sm">
               {t('nav.workWithMe')}
             </Link>
           </div>
@@ -107,7 +100,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-xl border-b border-white/5 lg:hidden"
+            className="fixed top-16 left-0 right-0 z-40 bg-background/95 backdrop-blur-xl border-b border-white/[0.06] lg:hidden"
           >
             <nav className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
               {links.map((link) => (
@@ -125,7 +118,7 @@ export default function Navbar() {
               ))}
               <Link
                 to="/contact?type=sponsorship"
-                className="mt-2 px-4 py-3 text-sm font-medium bg-white text-black rounded-lg text-center"
+                className="btn btn-primary mt-2 w-full"
               >
                 {t('nav.workWithMe')}
               </Link>

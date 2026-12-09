@@ -3,31 +3,69 @@ import { useT } from '../i18n/LanguageContext'
 
 export default function Footer() {
   const t = useT()
+  const columns = [
+    {
+      title: t('footer.explore'),
+      links: [
+        { to: '/', label: t('nav.home') },
+        { to: '/youtube', label: t('nav.youtube') },
+        { to: '/ai', label: t('nav.ai') },
+        { to: '/work', label: t('nav.work') },
+      ],
+    },
+    {
+      title: t('footer.company'),
+      links: [
+        { to: '/work-with-us', label: t('nav.workWithUs') },
+        { to: '/contact', label: t('nav.contact') },
+        { to: '/blog', label: t('nav.blog') },
+      ],
+    },
+  ]
+
   return (
-    <footer className="border-t border-white/5 py-10 mt-20">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center text-black font-bold text-xs">
-            S
-          </div>
-          <span className="text-zinc-400 text-sm">
-            © {new Date().getFullYear()} Sahari. {t('footer.copyright')}
-            <span className="hidden sm:inline text-zinc-600 mx-2">·</span>
-            <span className="block sm:inline whitespace-nowrap text-zinc-500 text-xs sm:text-sm">CVR 45468054</span>
-          </span>
+    <footer className="relative mt-24 border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-6 py-14 grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-6">
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center text-black font-semibold text-sm">
+              S
+            </div>
+            <span className="text-white font-semibold tracking-tight text-[17px]">Sahari</span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-500">{t('footer.tagline')}</p>
+          <a
+            href="mailto:contact@sahari.io"
+            className="mt-6 inline-block text-sm text-zinc-300 hover:text-white underline decoration-zinc-700 hover:decoration-white underline-offset-4 transition-colors"
+          >
+            contact@sahari.io
+          </a>
         </div>
 
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500">
-          <Link to="/" className="hover:text-white transition-colors">{t('nav.home')}</Link>
-          <Link to="/youtube" className="hover:text-white transition-colors">{t('nav.youtube')}</Link>
-          <Link to="/ai" className="hover:text-white transition-colors">{t('nav.ai')}</Link>
-          <Link to="/work" className="hover:text-white transition-colors">{t('nav.work')}</Link>
-          <Link to="/contact" className="hover:text-white transition-colors">{t('nav.contact')}</Link>
-          <Link to="/work-with-us" className="hover:text-white transition-colors">{t('nav.workWithUs')}</Link>
-          <Link to="/blog" className="hover:text-white transition-colors">{t('nav.blog')}</Link>
-        </nav>
+        <div className="md:col-span-6 grid grid-cols-2 gap-8">
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{col.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className="text-sm text-zinc-400 hover:text-white transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
 
+      <div className="border-t border-white/[0.06]">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-600">
+          <span>© {new Date().getFullYear()} Sahari. {t('footer.copyright')}</span>
+          <span>CVR 45468054</span>
+        </div>
+      </div>
     </footer>
   )
 }

@@ -52,13 +52,12 @@ export default function Blog() {
           transition={{ duration: 0.6 }}
           className="mb-16 max-w-3xl"
         >
-          <p className="text-amber-400 text-sm font-medium tracking-widest uppercase mb-3">
+          <p className="eyebrow mb-3">
             {t('blog.eyebrow')}
           </p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02] mb-5">
+          <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient mb-5">
             {t('blog.heading')}
           </h1>
-          <div className="h-[2px] w-12 bg-amber-400 mb-6" />
           <p className="text-zinc-400 max-w-lg leading-relaxed">
             {t('blog.subtitle')}
           </p>
@@ -83,7 +82,7 @@ export default function Blog() {
                   <span className="md:col-span-2 text-xs text-amber-400 font-medium tracking-widest uppercase tabular-nums">
                     {fmtDate(a.publishedAt || a.date || a.createdAt, lang)}
                   </span>
-                  <h2 className="md:col-span-7 font-display text-xl md:text-2xl font-bold text-white tracking-tight transition-transform duration-300 group-hover:translate-x-1.5">
+                  <h2 className="md:col-span-7 font-display text-xl md:text-2xl font-semibold text-white tracking-tight transition-transform duration-300 group-hover:translate-x-1.5">
                     {a.title}
                   </h2>
                   <span className="md:col-span-3 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 group-hover:text-amber-300 transition-colors md:justify-end">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Mail, Send, CheckCircle2 } from 'lucide-react'
@@ -6,7 +6,9 @@ import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import SpotlightCard from '../components/SpotlightCard'
 
-const INQUIRY_TYPES = ['sponsorship', 'ai', 'other']
+// Buttons around the site link here with ?type=sponsorship or ?type=ai. The visitor
+// never picks it; it is only sent along so the inbox shows where the message came from.
+const INQUIRY_TYPES = ['sponsorship', 'ai']
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -22,7 +24,6 @@ export default function Contact() {
   const [searchParams, setSearchParams] = useSearchParams()
   const typeParam = searchParams.get('type')
   const [form, setForm] = useState({
-    type: INQUIRY_TYPES.includes(typeParam) ? typeParam : '',
     name: '',
     email: '',
     message: '',
@@ -30,12 +31,6 @@ export default function Contact() {
   })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
-
-  useEffect(() => {
-    if (INQUIRY_TYPES.includes(typeParam)) {
-      setForm((f) => ({ ...f, type: typeParam }))
-    }
-  }, [typeParam])
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
@@ -48,7 +43,7 @@ export default function Contact() {
       const res = await fetch('https://formspree.io/f/xlgvokpj', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(INQUIRY_TYPES.includes(typeParam) ? { ...form, type: typeParam } : form),
       })
       if (res.ok) {
         setSubmitted(true)
@@ -78,11 +73,10 @@ export default function Contact() {
           custom={0}
           className="mb-14 max-w-3xl"
         >
-          <p className="text-amber-400 text-sm font-medium tracking-widest uppercase mb-3">{t('contact.eyebrow')}</p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02] mb-5">
+          <p className="eyebrow mb-3">{t('contact.eyebrow')}</p>
+          <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient mb-5">
             {t('contact.heading')}
           </h1>
-          <div className="h-[2px] w-12 bg-amber-400 mb-6" />
           <p className="text-zinc-400 text-lg max-w-lg">
             {t('contact.subtitle')}
           </p>
@@ -102,7 +96,7 @@ export default function Contact() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="gradient-border bg-[#0f0f0f] rounded-2xl p-10 text-center h-full flex flex-col items-center justify-center gap-4"
+                className="panel p-10 text-center h-full flex flex-col items-center justify-center gap-4"
               >
                 <motion.div
                   initial={{ scale: 0, rotate: -180 }}
@@ -133,7 +127,7 @@ export default function Contact() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.4 }}
-                  onClick={() => { setSubmitted(false); setForm({ type: '', name: '', email: '', message: '', _gotcha: '' }); setSearchParams({}, { replace: true }) }}
+                  onClick={() => { setSubmitted(false); setForm({ name: '', email: '', message: '', _gotcha: '' }); setSearchParams({}, { replace: true }) }}
                   className="mt-2 text-zinc-400 hover:text-zinc-200 text-sm transition-colors"
                 >
                   {t('contact.form.success.again')}
@@ -142,45 +136,8 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="gradient-border bg-[#0f0f0f] rounded-2xl p-8 space-y-5"
+                className="panel p-8 space-y-5"
               >
-                {/* Honeypot - hidden from real users, bots fill it and get rejected */}
-                <input
-                  type="text"
-                  name="_gotcha"
-                  value={form._gotcha}
-                  onChange={handleChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
-                />
-
-                <fieldset>
-                  <legend className="block text-zinc-400 text-sm mb-2">{t('contact.form.type')}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {INQUIRY_TYPES.map((type) => (
-                      <label
-                        key={type}
-                        className={`cursor-pointer select-none px-4 py-2 rounded-xl border text-sm transition-all ${
-                          form.type === type
-                            ? 'border-amber-400/60 bg-amber-400/10 text-amber-200'
-                            : 'border-white/10 bg-white/5 text-zinc-400 hover:border-white/25 hover:text-zinc-200'
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="type"
-                          value={type}
-                          checked={form.type === type}
-                          onChange={handleChange}
-                          className="sr-only"
-                        />
-                        {t(`contact.type.${type}`)}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
                 <div>
                   <label className="block text-zinc-400 text-sm mb-2" htmlFor="name">
                     {t('contact.form.name')}
@@ -229,7 +186,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 bg-white hover:bg-zinc-200 disabled:opacity-60 text-black font-medium rounded-xl transition-all duration-200 shadow-lg shadow-black/40"
+                  className="btn btn-primary w-full disabled:opacity-60"
                 >
                   {loading ? (
                     <span className="flex items-center gap-2">
@@ -246,6 +203,17 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                {/* Honeypot - hidden from real users, bots fill it and get rejected */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  value={form._gotcha}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+                />
               </form>
             )}
           </motion.div>

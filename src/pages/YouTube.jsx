@@ -38,11 +38,10 @@ export default function YouTube() {
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0} className="mb-16 max-w-3xl">
-          <p className="text-amber-400 text-sm font-medium tracking-widest uppercase mb-3">{t('yt.eyebrow')}</p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02]">
+          <p className="eyebrow mb-3">{t('yt.eyebrow')}</p>
+          <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient">
             {t('yt.heading')}
           </h1>
-          <div className="mt-5 h-[2px] w-12 bg-amber-400" />
           <p className="mt-6 text-zinc-400 text-lg leading-relaxed max-w-2xl">{fill(t('yt.subtitle'))}</p>
         </motion.div>
 
@@ -56,7 +55,7 @@ export default function YouTube() {
         >
           {stats.map((s) => (
             <div key={s.label}>
-              <p className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-none">{s.value}</p>
+              <p className="font-display text-4xl md:text-6xl font-semibold text-white tracking-tight leading-none">{s.value}</p>
               <p className="text-zinc-500 text-xs md:text-sm mt-3">{s.label}</p>
             </div>
           ))}
@@ -74,11 +73,11 @@ export default function YouTube() {
         {/* Sponsorships */}
         <section id="sponsorships" className="scroll-mt-28">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-950/30 via-[#0f0f0f] to-[#0f0f0f] px-8 py-14 md:px-14 md:py-16">
+            <div className="panel overflow-hidden px-8 py-14 md:px-14 md:py-16">
               <div className="grid md:grid-cols-12 gap-10">
                 <div className="md:col-span-7">
                   <Handshake size={32} className="text-amber-400 mb-6" />
-                  <h2 className="font-display text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05]">
+                  <h2 className="pb-1 font-display text-3xl md:text-[2.75rem] font-semibold tracking-tighter leading-[1.05] text-gradient">
                     {t('yt.sponsor.heading')}
                   </h2>
                   <p className="mt-5 text-zinc-400 text-lg leading-relaxed max-w-xl">
@@ -88,7 +87,7 @@ export default function YouTube() {
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                     <Link
                       to="/contact?type=sponsorship"
-                      className="group inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-zinc-200 text-black font-medium rounded-xl transition-all duration-200 shadow-lg shadow-black/40"
+                      className="group btn btn-primary"
                     >
                       {t('home.sponsor.cta')}
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

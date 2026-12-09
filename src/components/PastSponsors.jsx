@@ -6,11 +6,11 @@ export default function PastSponsors({ className = '' }) {
   if (PAST_SPONSORS.length === 0) return null
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <span className="text-zinc-500 text-sm mr-1">{t('yt.sponsor.past')}</span>
+      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 mr-2">{t('yt.sponsor.past')}</span>
       {PAST_SPONSORS.map((name) => (
         <span
           key={name}
-          className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-200 text-sm font-medium"
+          className="px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.03] text-zinc-200 text-[13px] font-medium"
         >
           {name}
         </span>

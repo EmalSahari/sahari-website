@@ -3,7 +3,6 @@ import { ArrowRight, Calendar, Hammer, Sparkles } from 'lucide-react'
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import SpotlightCard from '../components/SpotlightCard'
-import TiltCard from '../components/TiltCard'
 import Reveal from '../components/Reveal'
 
 export default function Work() {
@@ -17,9 +16,7 @@ export default function Work() {
       tag: t('projects.virko.tag'),
       href: 'https://www.virko.io/',
       image: '/virko.png',
-      color: 'from-green-900/40 to-[#0f0f0f]',
-      border: 'border-green-500/20',
-      iconBg: 'bg-green-500/15 text-green-400',
+      accent: 'text-green-400',
     },
     {
       icon: <Calendar size={20} />,
@@ -28,9 +25,7 @@ export default function Work() {
       tag: t('projects.mokio.tag'),
       href: 'https://www.mokio.io/',
       image: '/mokio.webp',
-      color: 'from-sky-900/40 to-[#0f0f0f]',
-      border: 'border-sky-500/20',
-      iconBg: 'bg-sky-500/15 text-sky-400',
+      accent: 'text-sky-400',
     },
     {
       icon: <Hammer size={20} />,
@@ -39,46 +34,42 @@ export default function Work() {
       tag: t('projects.nexbyg.tag'),
       href: 'https://www.nexbyg.dk/',
       image: '/nexbyg.webp',
-      color: 'from-orange-900/40 to-[#0f0f0f]',
-      border: 'border-orange-500/20',
-      iconBg: 'bg-orange-500/15 text-orange-400',
+      accent: 'text-orange-400',
     },
   ]
 
   const renderCard = (p, i) => (
     <Reveal key={`${p.href}-${i}`} i={i} className="h-full">
-      <TiltCard className="h-full">
-        <SpotlightCard className={`group bg-gradient-to-br ${p.color} h-full`}>
-          <a
-            href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block h-full flex flex-col"
-          >
-            <div className="relative aspect-[16/9] overflow-hidden bg-black/40 border-b border-white/5">
-              <img
-                src={p.image}
-                alt={p.title}
-                loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+      <SpotlightCard className="group h-full overflow-hidden rounded-2xl bg-gradient-to-b from-white/[0.035] to-white/[0.01]">
+        <a
+          href={p.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block h-full flex flex-col"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden bg-black/40 border-b border-white/[0.06]">
+            <img
+              src={p.image}
+              alt={p.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+          </div>
+          <div className="p-6 flex flex-col flex-1">
+            <div className={`w-9 h-9 rounded-lg border border-white/10 bg-white/[0.04] ${p.accent} flex items-center justify-center mb-4`}>
+              {p.icon}
             </div>
-            <div className="p-6 flex flex-col flex-1">
-              <div className={`w-9 h-9 rounded-lg ${p.iconBg} flex items-center justify-center mb-4`}>
-                {p.icon}
-              </div>
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">{p.tag}</span>
-              <h3 className="text-white font-semibold text-lg mt-1 mb-2">{p.title}</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-4 flex-1">{p.desc}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm text-zinc-300 group-hover:text-white transition-colors">
-                {t('projects.viewLive')}
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </span>
-            </div>
-          </a>
-        </SpotlightCard>
-      </TiltCard>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{p.tag}</span>
+            <h3 className="text-white font-semibold text-lg tracking-tight mt-2 mb-2">{p.title}</h3>
+            <p className="text-zinc-400 text-sm leading-relaxed mb-4 flex-1">{p.desc}</p>
+            <span className="inline-flex items-center gap-1.5 text-sm text-zinc-300 group-hover:text-white transition-colors">
+              {t('projects.viewLive')}
+              <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </div>
+        </a>
+      </SpotlightCard>
     </Reveal>
   )
 
@@ -93,13 +84,12 @@ export default function Work() {
           transition={{ duration: 0.6 }}
           className="mb-16 max-w-3xl"
         >
-          <p className="text-amber-400 text-sm font-medium tracking-widest uppercase mb-3">
+          <p className="eyebrow mb-3">
             {t('work.eyebrow')}
           </p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.02] mb-5">
+          <h1 className="pb-1 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold tracking-tighter leading-[1.02] text-gradient mb-5">
             {t('work.heading')}
           </h1>
-          <div className="h-[2px] w-12 bg-amber-400 mb-6" />
           <p className="text-zinc-400 max-w-lg leading-relaxed">
             {t('work.subtitle')}
           </p>

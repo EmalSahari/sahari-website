@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react'
 
 /**
- * SpotlightCard - matches the easemize Spotlight Card style.
- * A bright neon beam tracks the cursor along the card border,
- * with a soft inner radial glow following the mouse.
+ * Card with a hairline border; on hover a soft beam follows the cursor
+ * along the border, tinted by glowColor, with a faint inner glow.
  */
 export default function SpotlightCard({
   children,
@@ -37,7 +36,7 @@ export default function SpotlightCard({
         style={{
           opacity: hovered ? 1 : 0,
           padding: '1px',
-          background: `radial-gradient(200px circle at ${pos.x}px ${pos.y}px, rgba(${glowColor}, 0.9), rgba(${glowColor}, 0.15) 40%, transparent 65%)`,
+          background: `radial-gradient(200px circle at ${pos.x}px ${pos.y}px, rgba(${glowColor}, 0.55), rgba(${glowColor}, 0.1) 40%, transparent 65%)`,
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',
           maskComposite: 'exclude',
@@ -49,7 +48,7 @@ export default function SpotlightCard({
         className="absolute inset-0 rounded-[inherit] pointer-events-none"
         style={{
           padding: '1px',
-          background: `rgba(${glowColor}, 0.12)`,
+          background: 'rgba(255, 255, 255, 0.08)',
           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',
           maskComposite: 'exclude',
@@ -62,7 +61,7 @@ export default function SpotlightCard({
         className="absolute inset-0 rounded-[inherit] pointer-events-none transition-opacity duration-500"
         style={{
           opacity: hovered ? 1 : 0,
-          background: `radial-gradient(350px circle at ${pos.x}px ${pos.y}px, rgba(${glowColor}, 0.12), transparent 65%)`,
+          background: `radial-gradient(350px circle at ${pos.x}px ${pos.y}px, rgba(${glowColor}, 0.07), transparent 65%)`,
         }}
       />
 

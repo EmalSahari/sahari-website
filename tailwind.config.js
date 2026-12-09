@@ -7,13 +7,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Unbounded', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      // Geist reads best with tight headings, so "tight" is tighter than Tailwind's default
+      letterSpacing: {
+        tight: '-0.035em',
+        tighter: '-0.045em',
       },
       colors: {
-        background: '#080808',
-        surface: '#111111',
-        border: '#1f1f1f',
+        background: '#09090b',
+        surface: '#111113',
+        border: '#1f1f22',
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease forwards',
