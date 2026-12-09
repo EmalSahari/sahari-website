@@ -110,10 +110,10 @@ export default function Home() {
               initial="hidden"
               animate="show"
               custom={1}
-              className="pb-2 font-display text-[clamp(2.6rem,6.4vw,5.25rem)] font-semibold tracking-tighter leading-[1.02]"
+              className="pb-2 font-display text-[clamp(2.25rem,8vw,3.75rem)] lg:text-[clamp(3.5rem,5.4vw,4.5rem)] font-semibold tracking-tighter leading-[1.04]"
             >
               <span className="block text-gradient">{t('hero.title.top')}</span>
-              <span className="text-accent whitespace-nowrap">{t('hero.title.bottom')}</span>
+              <span className="block text-accent">{t('hero.title.bottom')}</span>
             </motion.h1>
 
             <motion.p
