@@ -1,5 +1,9 @@
 export const translations = {
   en: {
+    'workWithUs.team.label': "Join the team",
+    'workWithUs.closed.cta': "Send your portfolio",
+    'workWithUs.closed.title': "Not actively hiring",
+    'workWithUs.closed.body': "We're not looking for anyone specific right now, but you're welcome to send your portfolio. We read everything and get in touch if something fits.",
     'hero.cta.youtube': "Our YouTube",
     'hero.cta.business': "For businesses",
     'yt.channel.eyebrow': "The channel",
@@ -57,7 +61,7 @@ export const translations = {
     'workWithUs.brands.about': "Put your product in front of {subs} subscribers who watch to learn. Integrated sponsor segments in new videos, with audience data on request.",
     'workWithUs.brands.title': "Sponsor a video",
     'workWithUs.brands.label': "For brands",
-    'workWithUs.seo': "Work with Sahari: sponsor the videos, or join the content team. Currently hiring a 3D animator and a motion graphics editor.",
+    'workWithUs.seo': "Work with Sahari: sponsor the videos, or send your portfolio. We're not actively hiring right now.",
     'hero.title.top': "Explained simply.",
     'hero.title.bottom': "Built properly.",
     'workWithUs.role.apply.cta': "Apply via email",
@@ -205,7 +209,7 @@ export const translations = {
     'workWithUs.eyebrow': "Work with us",
     'workWithUs.heading.start': "Work with",
     'workWithUs.heading.highlight': "Sahari",
-    'workWithUs.subtitle': "Brands can sponsor the videos. Creative talent can join the team behind them.",
+    'workWithUs.subtitle': "Brands can sponsor the videos. We're not actively hiring, but creative people are welcome to get in touch.",
     'workWithUs.hiring': 'Now Hiring',
 
     // Featured open role
@@ -218,6 +222,10 @@ export const translations = {
   },
 
   da: {
+    'workWithUs.team.label': "Bliv en del af holdet",
+    'workWithUs.closed.cta': "Send din portfolio",
+    'workWithUs.closed.title': "Vi søger ikke aktivt",
+    'workWithUs.closed.body': "Vi leder ikke efter nogen bestemt lige nu, men du er velkommen til at sende din portfolio. Vi læser alt og tager kontakt, hvis der er et match.",
     'hero.cta.youtube': "Vores YouTube",
     'hero.cta.business': "Til virksomheder",
     'yt.channel.eyebrow': "Kanalen",
@@ -275,7 +283,7 @@ export const translations = {
     'workWithUs.brands.about': "Vis dit produkt for {subs} abonnenter der ser for at lære noget. Integrerede sponsorsegmenter i nye videoer, med publikumsdata på forespørgsel.",
     'workWithUs.brands.title': "Sponsorér en video",
     'workWithUs.brands.label': "For brands",
-    'workWithUs.seo': "Arbejd med Sahari: sponsorér videoerne, eller bliv en del af content-teamet. Vi søger lige nu en 3D-animator og en motion graphics editor.",
+    'workWithUs.seo': "Arbejd med Sahari: sponsorér videoerne, eller send din portfolio. Vi søger ikke aktivt lige nu.",
     'hero.title.top': "Forklaret enkelt.",
     'hero.title.bottom': "Bygget ordentligt.",
     'workWithUs.role.apply.cta': "Ansøg via email",
@@ -423,7 +431,7 @@ export const translations = {
     'workWithUs.eyebrow': "Arbejd med os",
     'workWithUs.heading.start': "Arbejd med",
     'workWithUs.heading.highlight': "Sahari",
-    'workWithUs.subtitle': "Brands kan sponsorere videoerne. Kreativt talent kan blive en del af holdet bag dem.",
+    'workWithUs.subtitle': "Brands kan sponsorere videoerne. Vi søger ikke aktivt, men kreative folk er velkomne til at skrive.",
     'workWithUs.hiring': 'Ansætter nu',
 
     // Featured open role

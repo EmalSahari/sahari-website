@@ -47,7 +47,7 @@ const ROUTES = [
   {
     path: '/work-with-us',
     title: 'Work with us · Sahari',
-    description: 'Work with Sahari: sponsor the videos, or join the content team. Currently hiring a 3D animator and a motion graphics editor.',
+    description: "Work with Sahari: sponsor the videos, or send your portfolio. We're not actively hiring right now.",
   },
   {
     path: '/black-stone',
