@@ -1,9 +1,10 @@
 export const translations = {
   en: {
-    'hero.visual.channel': "Channel",
+    'hero.visual.example': "Example",
+    'hero.visual.exampleTitle': "An automation we build for small businesses",
+    'hero.visual.more': "See what we build",
+    'hero.visual.channel': "Our YouTube",
     'hero.visual.live': "Live",
-    'hero.visual.automation': "Automation",
-    'hero.visual.running': "Running",
     'hero.visual.step.email': "New customer email",
     'hero.visual.step.draft': "AI drafts a reply",
     'hero.visual.step.saved': "Saved to your CRM",
@@ -229,10 +230,11 @@ export const translations = {
   },
 
   da: {
-    'hero.visual.channel': "Kanal",
+    'hero.visual.example': "Eksempel",
+    'hero.visual.exampleTitle': "En automatisering, vi bygger til små virksomheder",
+    'hero.visual.more': "Se hvad vi bygger",
+    'hero.visual.channel': "Vores YouTube",
     'hero.visual.live': "Live",
-    'hero.visual.automation': "Automatisering",
-    'hero.visual.running': "Kører",
     'hero.visual.step.email': "Ny mail fra en kunde",
     'hero.visual.step.draft': "AI skriver et svarudkast",
     'hero.visual.step.saved': "Gemt i jeres CRM",
