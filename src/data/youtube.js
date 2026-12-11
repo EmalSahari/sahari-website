@@ -5,7 +5,7 @@ import { Shield, Landmark, Orbit, HeartPulse, Plane, Lightbulb } from 'lucide-re
 // replace them as soon as they load.
 export const YT_FALLBACK = {
   subs: '100K+',
-  views: '24M+',
+  views: '20M+',
 }
 
 // Round down so the figure stays true until the next refresh: 100,880 -> "100K+".
@@ -19,12 +19,11 @@ export const fillStats = (text, stats) =>
   text.replaceAll('{subs}', stats.subs).replaceAll('{views}', stats.views)
 
 // What the channel covers, described by area only. Names, handles and links
-// stay off the site on purpose. `key` maps to yt.topic.<key> in the translations;
-// the first three, with their accents, also circle the globe in the hero.
+// stay off the site on purpose. `key` maps to yt.topic.<key> in the translations.
 export const TOPICS = [
-  { key: 'defense', Icon: Shield, accent: { text: 'text-red-400', glowRgb: '248,113,113' } },
-  { key: 'government', Icon: Landmark, accent: { text: 'text-amber-400', glowRgb: '251,191,36' } },
-  { key: 'space', Icon: Orbit, accent: { text: 'text-indigo-400', glowRgb: '129,140,248' } },
+  { key: 'defense', Icon: Shield },
+  { key: 'government', Icon: Landmark },
+  { key: 'space', Icon: Orbit },
   { key: 'health', Icon: HeartPulse },
   { key: 'transport', Icon: Plane },
   { key: 'everyday', Icon: Lightbulb },

@@ -4,7 +4,7 @@ import { ArrowRight, Bot, Check, Globe, LayoutDashboard, Workflow } from 'lucide
 import { useT } from '../i18n/LanguageContext'
 import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
-import OrbitVisual from '../components/OrbitVisual'
+import HeroVisual from '../components/HeroVisual'
 import { fillStats } from '../data/youtube'
 import useYtStats from '../hooks/useYtStats'
 import useIsMobile from '../hooks/useIsMobile'
@@ -77,17 +77,13 @@ export default function Home() {
   const yt = useYtStats()
   const fill = (text) => fillStats(text, yt)
 
-  const stats = [
-    { value: yt.subs, label: t('stats.subs') },
-    { value: yt.views, label: t('stats.views') },
-  ]
   const sponsorOffers = [t('yt.sponsor.offer.1'), t('yt.sponsor.offer.2'), t('yt.sponsor.offer.3')]
 
   return (
     <div className="pt-16">
       <Seo description={fill(t('home.seo'))} />
 
-      {/* Hero: headline and stats on the left, orbit illustration on the right */}
+      {/* Hero: headline on the left, product-style cards on the right */}
       <section className="relative overflow-x-clip">
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
           <div className="lg:col-span-7 text-center lg:text-left">
@@ -141,27 +137,10 @@ export default function Home() {
                 {t('hero.cta.business')}
               </Link>
             </motion.div>
-
-            <motion.dl
-              variants={heroFadeUp}
-              initial="hidden"
-              animate="show"
-              custom={4}
-              className="mt-12 mx-auto lg:mx-0 grid max-w-xs grid-cols-2 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-white/[0.02]"
-            >
-              {stats.map((s) => (
-                <div key={s.label} className="px-4 py-4 sm:px-5 text-left">
-                  <dd className="font-display text-2xl md:text-[1.75rem] font-semibold tracking-tight text-white tabular-nums leading-none">
-                    {s.value}
-                  </dd>
-                  <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">{s.label}</dt>
-                </div>
-              ))}
-            </motion.dl>
           </div>
 
           <motion.div variants={heroFadeUp} initial="hidden" animate="show" custom={2} className="lg:col-span-5">
-            <OrbitVisual />
+            <HeroVisual stats={yt} />
           </motion.div>
         </div>
 

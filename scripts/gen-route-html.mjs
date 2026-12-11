@@ -32,7 +32,7 @@ const ROUTES = [
   {
     path: '/youtube',
     title: 'YouTube · Sahari',
-    description: 'YouTube videos for curious minds, with 100K+ subscribers and 24M+ views: the systems around us, from hospitals and armed forces to transport, government and space. Sponsorship inquiries welcome.',
+    description: 'YouTube videos for curious minds, with 100K+ subscribers and 20M+ views: the systems around us, from hospitals and armed forces to transport, government and space. Sponsorship inquiries welcome.',
   },
   {
     path: '/work',

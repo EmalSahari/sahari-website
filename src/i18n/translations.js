@@ -1,5 +1,12 @@
 export const translations = {
   en: {
+    'hero.visual.channel': "Channel",
+    'hero.visual.live': "Live",
+    'hero.visual.automation': "Automation",
+    'hero.visual.running': "Running",
+    'hero.visual.step.email': "New customer email",
+    'hero.visual.step.draft': "AI drafts a reply",
+    'hero.visual.step.saved': "Saved to your CRM",
     'workWithUs.team.label': "Join the team",
     'workWithUs.closed.cta': "Send your portfolio",
     'workWithUs.closed.title': "Not actively hiring",
@@ -222,6 +229,13 @@ export const translations = {
   },
 
   da: {
+    'hero.visual.channel': "Kanal",
+    'hero.visual.live': "Live",
+    'hero.visual.automation': "Automatisering",
+    'hero.visual.running': "Kører",
+    'hero.visual.step.email': "Ny mail fra en kunde",
+    'hero.visual.step.draft': "AI skriver et svarudkast",
+    'hero.visual.step.saved': "Gemt i jeres CRM",
     'workWithUs.team.label': "Bliv en del af holdet",
     'workWithUs.closed.cta': "Send din portfolio",
     'workWithUs.closed.title': "Vi søger ikke aktivt",
