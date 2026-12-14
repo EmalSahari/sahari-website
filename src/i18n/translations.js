@@ -61,7 +61,7 @@ export const translations = {
     'business.final.subtitle': "Tell us about it, and we will tell you honestly whether we can help and what it would take.",
     'home.business.heading': "Tech help for small businesses",
     'home.business.more': "How it works",
-    'footer.tagline': "YouTube videos about how the world works, and practical tech help for small businesses.",
+    'footer.tagline': "Educational YouTube videos and practical tech help for small businesses.",
     'footer.explore': "Explore",
     'footer.company': "Company",
     'workWithUs.roles.label': "Open roles",
@@ -107,7 +107,7 @@ export const translations = {
     'home.sponsor.cta': "Get in touch",
     'home.sponsor.subtitle': "{subs} people subscribe to learn how things work. If your brand fits that, let's talk about a sponsorship.",
     'home.sponsor.heading': "Reach a curious audience",
-    'home.seo': "Sahari makes YouTube videos about how the world works, watched by {subs} subscribers, and gives small businesses practical tech help. Sponsorships and projects welcome.",
+    'home.seo': "Sahari makes educational YouTube videos, watched by {subs} subscribers, and gives small businesses practical tech help. Sponsorships and projects welcome.",
     'nav.youtube': "YouTube",
     // Nav
     'nav.home': 'Home',
@@ -131,7 +131,7 @@ export const translations = {
 
     // Hero
     'hero.badge': "YouTube · Tech",
-    'hero.subtitle': "YouTube videos about how the world works, and practical tech help for small businesses.",
+    'hero.subtitle': "Educational YouTube videos and practical tech help for small businesses.",
 
     // Trust bar (under hero)
 
@@ -291,7 +291,7 @@ export const translations = {
     'business.final.subtitle': "Fortæl os om den, så siger vi ærligt, om vi kan hjælpe, og hvad det vil kræve.",
     'home.business.heading': "Teknisk hjælp til små virksomheder",
     'home.business.more': "Sådan foregår det",
-    'footer.tagline': "YouTube-videoer om hvordan verden hænger sammen, og praktisk teknisk hjælp til små virksomheder.",
+    'footer.tagline': "Lærerige YouTube-videoer og praktisk teknisk hjælp til små virksomheder.",
     'footer.explore': "Udforsk",
     'footer.company': "Virksomhed",
     'workWithUs.roles.label': "Ledige stillinger",
@@ -337,7 +337,7 @@ export const translations = {
     'home.sponsor.cta': "Kontakt os",
     'home.sponsor.subtitle': "{subs} abonnerer for at lære hvordan ting hænger sammen. Hvis dit brand passer til det, så lad os tale om et sponsorat.",
     'home.sponsor.heading': "Nå et nysgerrigt publikum",
-    'home.seo': "Sahari laver YouTube-videoer om hvordan verden hænger sammen, set af {subs} abonnenter, og giver små virksomheder praktisk teknisk hjælp. Sponsorater og projekter er velkomne.",
+    'home.seo': "Sahari laver lærerige YouTube-videoer, set af {subs} abonnenter, og giver små virksomheder praktisk teknisk hjælp. Sponsorater og projekter er velkomne.",
     'nav.youtube': "YouTube",
     // Nav
     'nav.home': 'Hjem',
@@ -361,7 +361,7 @@ export const translations = {
 
     // Hero
     'hero.badge': "YouTube · Tech",
-    'hero.subtitle': "YouTube-videoer om hvordan verden hænger sammen, og praktisk teknisk hjælp til små virksomheder.",
+    'hero.subtitle': "Lærerige YouTube-videoer og praktisk teknisk hjælp til små virksomheder.",
 
     // Trust bar (under hero)
 
