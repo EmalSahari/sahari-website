@@ -61,7 +61,7 @@ export const translations = {
     'business.final.subtitle': "Tell us about it, and we will tell you honestly whether we can help and what it would take.",
     'home.business.heading': "Tech help for small businesses",
     'home.business.more': "How it works",
-    'footer.tagline': "Educational YouTube videos and practical tech help for small businesses.",
+    'footer.tagline': "Educational videos and practical tech help for small businesses.",
     'footer.explore': "Explore",
     'footer.company': "Company",
     'workWithUs.roles.label': "Open roles",
@@ -131,7 +131,7 @@ export const translations = {
 
     // Hero
     'hero.badge': "YouTube · Tech",
-    'hero.subtitle': "Educational YouTube videos and practical tech help for small businesses.",
+    'hero.subtitle': "Educational videos and practical tech help for small businesses.",
 
     // Trust bar (under hero)
 
@@ -291,7 +291,7 @@ export const translations = {
     'business.final.subtitle': "Fortæl os om den, så siger vi ærligt, om vi kan hjælpe, og hvad det vil kræve.",
     'home.business.heading': "Teknisk hjælp til små virksomheder",
     'home.business.more': "Sådan foregår det",
-    'footer.tagline': "Lærerige YouTube-videoer og praktisk teknisk hjælp til små virksomheder.",
+    'footer.tagline': "Lærerige videoer og praktisk teknisk hjælp til små virksomheder.",
     'footer.explore': "Udforsk",
     'footer.company': "Virksomhed",
     'workWithUs.roles.label': "Ledige stillinger",
@@ -361,7 +361,7 @@ export const translations = {
 
     // Hero
     'hero.badge': "YouTube · Tech",
-    'hero.subtitle': "Lærerige YouTube-videoer og praktisk teknisk hjælp til små virksomheder.",
+    'hero.subtitle': "Lærerige videoer og praktisk teknisk hjælp til små virksomheder.",
 
     // Trust bar (under hero)
 
