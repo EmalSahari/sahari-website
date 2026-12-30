@@ -6,7 +6,7 @@ import Seo from '../components/Seo'
 import PastSponsors from '../components/PastSponsors'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
-import { TOPICS, fillStats } from '../data/youtube'
+import { CHANNELS, fillStats } from '../data/youtube'
 import useYtStats from '../hooks/useYtStats'
 
 const fadeUp = {
@@ -60,17 +60,20 @@ export default function YouTube() {
           ))}
         </motion.div>
 
-        {/* The channel, by topic area */}
+        {/* The channels, by topic area */}
         <section className="mb-24">
-          <SectionHeading eyebrow={t('yt.channel.eyebrow')} title={t('yt.channel.heading')} subtitle={t('yt.channel.desc')} />
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {TOPICS.map(({ key, Icon }, i) => (
-              <Reveal key={key} i={i}>
-                <div className="panel flex items-center gap-3 px-4 py-4 sm:px-5">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-amber-400">
-                    <Icon size={17} />
+          <SectionHeading eyebrow={t('yt.channels.eyebrow')} title={t('yt.channels.heading')} />
+          <div className="grid md:grid-cols-2 gap-5">
+            {CHANNELS.map(({ key, Icon }, i) => (
+              <Reveal key={key} i={i} className="h-full">
+                <div className="panel h-full p-7">
+                  <span className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-amber-400">
+                    <Icon size={18} />
                   </span>
-                  <span className="text-sm text-zinc-200 leading-snug">{t(`yt.topic.${key}`)}</span>
+                  <h3 className="font-display text-xl font-semibold text-white tracking-tight mb-2">
+                    {t(`yt.channel.${key}.title`)}
+                  </h3>
+                  <p className="text-zinc-400 leading-relaxed">{t(`yt.channel.${key}.desc`)}</p>
                 </div>
               </Reveal>
             ))}

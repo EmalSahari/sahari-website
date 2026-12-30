@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { YT_FALLBACK, formatCount } from '../data/youtube'
+import { YT_FALLBACK, toStats } from '../data/youtube'
 
 // One request per page load, shared by every component that asks.
 let request = null
@@ -10,10 +10,7 @@ function loadStats() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || typeof data.subs !== 'number') return null
-        return {
-          subs: formatCount(data.subs),
-          views: formatCount(data.views),
-        }
+        return toStats(data)
       })
       .catch(() => null)
   }

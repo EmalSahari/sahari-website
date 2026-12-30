@@ -1,12 +1,4 @@
-import { Shield, Landmark, Orbit, HeartPulse, Plane, Lightbulb } from 'lucide-react'
-
-// Fallback numbers, shown until /api/yt-stats answers (and on local dev, where
-// the function does not run). Keep them as true lower bounds: the live totals
-// replace them as soon as they load.
-export const YT_FALLBACK = {
-  subs: '100K+',
-  views: '20M+',
-}
+import { Scale, Shapes } from 'lucide-react'
 
 // Round down so the figure stays true until the next refresh: 100,880 -> "100K+".
 export function formatCount(n) {
@@ -15,18 +7,27 @@ export function formatCount(n) {
   return `${Math.floor(n / 10) * 10}+`
 }
 
+// True lower bounds. They show until /api/yt-stats answers (and on local dev,
+// where the function does not run), and a live total below them is ignored: that
+// only happens when the API could not read one of the channels.
+const YT_FLOOR = { subs: 100_000, views: 20_000_000 }
+
+export const toStats = ({ subs, views }) => ({
+  subs: formatCount(Math.max(subs, YT_FLOOR.subs)),
+  views: formatCount(Math.max(views, YT_FLOOR.views)),
+})
+
+export const YT_FALLBACK = toStats(YT_FLOOR)
+
 export const fillStats = (text, stats) =>
   text.replaceAll('{subs}', stats.subs).replaceAll('{views}', stats.views)
 
-// What the channel covers, described by area only. Names, handles and links
-// stay off the site on purpose. `key` maps to yt.topic.<key> in the translations.
-export const TOPICS = [
-  { key: 'defense', Icon: Shield },
-  { key: 'government', Icon: Landmark },
-  { key: 'space', Icon: Orbit },
-  { key: 'health', Icon: HeartPulse },
-  { key: 'transport', Icon: Plane },
-  { key: 'everyday', Icon: Lightbulb },
+// The channels that get new videos, described by area only. Names, handles and
+// links stay off the site on purpose. `key` maps to yt.channel.<key>.* in the
+// translations.
+export const CHANNELS = [
+  { key: 'systems', Icon: Scale },
+  { key: 'origins', Icon: Shapes },
 ]
 
 // Brands that have run a sponsored integration in one of the videos, newest first.
